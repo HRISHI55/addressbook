@@ -1,19 +1,29 @@
 pipeline {
-    agent any
+    agent { label 'built-in' }
+
     stages {
-        stage('Compile') {
-            steps { 
+        stage('Git Checkout') {
+            steps {
+                echo 'Cloning repository...'
+                git 'https://github.com/HRISHI55/addressbook.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
                 sh 'mvn compile'
             }
         }
-        stage('test') {
-            steps { 
+
+        stage('Test') {
+            steps {
                 sh 'mvn test'
             }
         }
-        stage('package') {
-            steps { 
-                sh 'mvn package'
+
+        stage('Install') {
+            steps {
+                sh 'mvn install'
             }
         }
     }
